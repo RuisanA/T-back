@@ -21,7 +21,11 @@ const Keyv = require('keyv');
 const db = new Keyv(`sqlite://db.sqlite`, { table: "db" });
 const client = new Client({
   partials: ["CHANNEL"],
-  intents: [Intents.FLAGS.GUILDS],
+  intents: [
+    Intents.FLAGS.GUILDS,
+    Intents.FLAGS.MESSAGE_CONTENT,
+    Intents.FLAGS.GUILD_MESSAGES
+  ],
 });
 const newbutton = (buttondata) => {
   return {
